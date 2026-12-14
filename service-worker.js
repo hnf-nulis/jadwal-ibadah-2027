@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jadwalku-2027-v3';
+const CACHE_NAME = 'jadwalku-2027-v6';
 const APP_SHELL = [
   './',
   './index.html',

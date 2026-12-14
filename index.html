@@ -4,46 +4,34 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#123d32">
-    <meta name="description" content="Kelola jadwal khatib Jumat dan Ramadhan 2027.">
+    <meta name="description" content="Jadwal khatib Jumat dan Ramadhan 2027.">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
-    <title>Jadwalku 2027</title>
+    <title>Jadwal</title>
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="#jadwal-jumat" aria-label="Jadwalku 2027, beranda">
-        <span class="brand-mark" aria-hidden="true">J</span>
-        <span>Jadwalku <span class="brand-year">2027</span></span>
-      </a>
-      <span class="offline-label"><span class="status-dot"></span> Tersimpan di perangkat</span>
+      <h1 class="top-title">Jadwal</h1>
+      <nav class="top-actions" aria-label="Menu" role="tablist">
+        <button class="nav-icon active" id="tab-jumat" type="button" role="tab" aria-selected="true" aria-controls="panel-jumat" data-page="jumat" title="Jadwal Khatib Jumat" aria-label="Jadwal Khatib Jumat">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        </button>
+        <button class="nav-icon" id="tab-ramadhan" type="button" role="tab" aria-selected="false" aria-controls="panel-ramadhan" data-page="ramadhan" tabindex="-1" title="Jadwal Ramadhan" aria-label="Jadwal Ramadhan">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+        </button>
+        <span class="top-sep" aria-hidden="true"></span>
+        <button class="nav-icon" type="button" data-io="export" title="Ekspor" aria-label="Ekspor">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 14v6h14v-6"/></svg>
+        </button>
+        <button class="nav-icon" type="button" data-io="import" title="Impor" aria-label="Impor">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 14v6h14v-6"/></svg>
+        </button>
+      </nav>
     </header>
 
     <main class="shell">
-      <section class="intro" aria-labelledby="page-title">
-        <p class="eyebrow">PERENCANAAN IBADAH</p>
-        <h1 id="page-title">Jadwal ibadah 2027</h1>
-        <p class="intro-copy">Atur tugas khatib dan jadwal Ramadhan dalam satu tempat.</p>
-      </section>
-
-      <nav class="tabs" aria-label="Menu jadwal" role="tablist">
-        <button class="tab active" id="tab-jumat" type="button" role="tab" aria-selected="true" aria-controls="panel-jumat" data-page="jumat">
-          <span class="tab-icon" aria-hidden="true">☼</span> Jadwalku Khatib Jumat
-        </button>
-        <button class="tab" id="tab-ramadhan" type="button" role="tab" aria-selected="false" aria-controls="panel-ramadhan" data-page="ramadhan" tabindex="-1">
-          <span class="tab-icon" aria-hidden="true">☾</span> Jadwalku Ramadhan
-        </button>
-      </nav>
-
       <section class="schedule-card" id="panel-jumat" role="tabpanel" aria-labelledby="tab-jumat">
-        <div class="card-heading">
-          <div>
-            <p class="eyebrow">JADWAL TAHUNAN</p>
-            <h2>Jadwalku Khatib Jumat <span class="heading-year">2027</span></h2>
-            <p class="section-description">Pasaran terisi otomatis. Isi nama masjid untuk setiap Jumat.</p>
-          </div>
-          <div class="heading-side"><span class="count-badge" id="jumat-count"></span><span class="io-actions"><button class="io-btn" type="button" data-io="export" data-target="jumat">Ekspor</button><button class="io-btn" type="button" data-io="import" data-target="jumat">Impor</button></span></div>
-        </div>
         <div class="table-wrap">
           <table>
             <thead><tr><th scope="col">Tgl</th><th scope="col">Pasaran</th><th scope="col">Masjid</th></tr></thead>
@@ -53,24 +41,13 @@
       </section>
 
       <section class="schedule-card" id="panel-ramadhan" role="tabpanel" aria-labelledby="tab-ramadhan" hidden>
-        <div class="card-heading">
-          <div>
-            <p class="eyebrow">JADWAL HARIAN</p>
-            <h2>Jadwalku Ramadhan <span class="heading-year">2027</span></h2>
-            <p class="section-description">Isi jadwal Subuh dan Tarawih setiap hari.</p>
-          </div>
-          <div class="heading-side"><span class="count-badge" id="ramadhan-count"></span><span class="io-actions"><button class="io-btn" type="button" data-io="export" data-target="ramadhan">Ekspor</button><button class="io-btn" type="button" data-io="import" data-target="ramadhan">Impor</button></span></div>
-        </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th scope="col">Tgl</th><th scope="col">Subuh</th><th scope="col">Tarawih</th></tr></thead>
+            <thead><tr><th scope="col">Tgl</th><th scope="col">Hari</th><th scope="col">Subuh</th><th scope="col">Tarawih</th></tr></thead>
             <tbody id="ramadhan-rows"></tbody>
           </table>
         </div>
-        <p class="date-note"><span aria-hidden="true">ⓘ</span> Tanggal Ramadhan merupakan perkiraan awal kalender (8 Februari 2027).</p>
       </section>
-      <p class="save-message" id="save-message" aria-live="polite">Perubahan tersimpan otomatis.</p>
-      <footer>Jadwalku 2027 <span aria-hidden="true">·</span> Bisa digunakan tanpa koneksi internet</footer>
     </main>
     <dialog class="io-dialog" id="io-dialog">
       <form method="dialog" id="io-form">

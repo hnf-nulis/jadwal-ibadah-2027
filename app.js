@@ -28,6 +28,7 @@ const initialData = createInitialData();
 const storedData = localStorage.getItem(STORAGE_KEY);
 const schedule = storedData ? { ...initialData, ...JSON.parse(storedData) } : initialData;
 
+const weekdayFormatter = new Intl.DateTimeFormat('id-ID', { weekday: 'long', timeZone: 'UTC' });
 const monthFormatter = new Intl.DateTimeFormat('id-ID', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const PASARAN = ['Pon', 'Kliwon', 'Pahing', 'Wage', 'Legi'];
 
@@ -35,11 +36,28 @@ function escapeAttr(value) {
   return String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 }
 
+function todayIso() {
+  const now = new Date();
+  const pad = (value) => String(value).padStart(2, '0');
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}
+
+function rowClass(date) {
+  const today = todayIso();
+  if (date < today) return 'past';
+  return date === today ? 'today' : '';
+}
+
+function dayClass(date) {
+  const day = new Date(`${date}T12:00:00Z`).getUTCDay();
+  return day === 5 ? 'jumat' : day === 0 ? 'minggu' : '';
+}
+
 function dayNumber(isoValue) {
   return isoValue.slice(8, 10);
 }
 
-function buildRows(items, renderRow) {
+function buildRows(items, renderRow, columns = 3) {
   let currentMonth = '';
   return items.map((item, index) => {
     const month = item.date.slice(0, 7);
@@ -47,18 +65,17 @@ function buildRows(items, renderRow) {
     if (month !== currentMonth) {
       currentMonth = month;
       const label = monthFormatter.format(new Date(`${item.date}T12:00:00Z`));
-      separator = `<tr class="month-row"><th colspan="3" scope="colgroup">${label}</th></tr>`;
+      separator = `<tr class="month-row"><th colspan="${columns}" scope="colgroup">${label}</th></tr>`;
     }
     return separator + renderRow(item, index);
   }).join('');
 }
 
 function renderFridayRows() {
-  document.querySelector('#jumat-count').textContent = `${schedule.fridays.length} Jumat`;
   document.querySelector('#jumat-rows').innerHTML = buildRows(schedule.fridays, (item, index) => {
     const label = formatter.format(new Date(`${item.date}T12:00:00Z`));
     return `
-    <tr data-section="fridays" data-index="${index}">
+    <tr class="${rowClass(item.date)}" data-section="fridays" data-index="${index}">
       <td><span class="date-chip">${dayNumber(item.date)}</span></td>
       <td><span class="pasaran-tag">${PASARAN[index % PASARAN.length]}</span></td>
       <td><input class="table-input" type="text" maxlength="80" aria-label="Masjid, ${label}" data-field="masjid" placeholder="Isi nama masjid" value="${escapeAttr(item.masjid || '')}"></td>
@@ -67,21 +84,21 @@ function renderFridayRows() {
 }
 
 function renderRamadhanRows() {
-  document.querySelector('#ramadhan-count').textContent = `${schedule.ramadhan.length} hari`;
   document.querySelector('#ramadhan-rows').innerHTML = buildRows(schedule.ramadhan, (item, index) => `
-    <tr data-section="ramadhan" data-index="${index}">
+    <tr class="${rowClass(item.date)}" data-section="ramadhan" data-index="${index}">
       <td><span class="date-chip">${dayNumber(item.date)}</span></td>
+      <td><span class="day-name ${dayClass(item.date)}">${weekdayFormatter.format(new Date(`${item.date}T12:00:00Z`))}</span></td>
       <td><input class="table-input" type="text" maxlength="60" aria-label="Jadwal Subuh, ${formatter.format(new Date(`${item.date}T12:00:00Z`))}" data-field="subuh" placeholder="Isi Subuh" value="${escapeAttr(item.subuh || '')}"></td>
       <td><input class="table-input" type="text" maxlength="60" aria-label="Jadwal Tarawih, ${formatter.format(new Date(`${item.date}T12:00:00Z`))}" data-field="tarawih" placeholder="Isi Tarawih" value="${escapeAttr(item.tarawih || '')}"></td>
-    </tr>`);
+    </tr>`, 4);
 }
 
 renderFridayRows();
 renderRamadhanRows();
 
-document.querySelectorAll('.tab').forEach((tab) => {
+document.querySelectorAll('.nav-icon[data-page]').forEach((tab) => {
   tab.addEventListener('click', () => {
-    document.querySelectorAll('.tab').forEach((item) => {
+    document.querySelectorAll('.nav-icon[data-page]').forEach((item) => {
       const selected = item === tab;
       item.classList.toggle('active', selected);
       item.setAttribute('aria-selected', String(selected));
@@ -93,14 +110,13 @@ document.querySelectorAll('.tab').forEach((tab) => {
   });
 });
 
-document.querySelector('.schedule-card').parentElement.addEventListener('input', (event) => {
+document.querySelector('main').addEventListener('input', (event) => {
   const input = event.target.closest('input[data-field]');
   if (!input) return;
   const row = input.closest('tr[data-section]');
   const item = schedule[row.dataset.section][Number(row.dataset.index)];
   item[input.dataset.field] = input.value;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(schedule));
-  document.querySelector('#save-message').textContent = 'Perubahan tersimpan otomatis.';
 });
 
 const IO_CONFIG = {
@@ -125,7 +141,6 @@ let ioCurrent = null;
 
 function persist() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(schedule)); } catch (e) {}
-  document.querySelector('#save-message').textContent = 'Perubahan tersimpan otomatis.';
 }
 
 function exportText(config) {
@@ -167,7 +182,10 @@ function importText(text, config) {
 }
 
 document.querySelectorAll('[data-io]').forEach((button) => {
-  button.addEventListener('click', () => openIo(button.dataset.io, button.dataset.target));
+  button.addEventListener('click', () => {
+    const active = document.querySelector('.nav-icon[data-page].active');
+    openIo(button.dataset.io, active ? active.dataset.page : 'jumat');
+  });
 });
 
 document.querySelector('#io-copy').addEventListener('click', async () => {
@@ -199,7 +217,6 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./service-worker.js').catch((error) => {
       console.error('Service worker gagal didaftarkan:', error);
-      document.querySelector('#save-message').textContent = 'Mode offline tidak tersedia di browser ini.';
     });
   });
 }

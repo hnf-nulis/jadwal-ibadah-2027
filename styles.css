@@ -101,3 +101,47 @@ footer span { padding: 0 5px; }
 .io-spacer { flex: 1; }
 .io-file { display: inline-block; }
 @media (max-width: 640px) { .io-btn { padding: 9px 12px; font-size: 13px; } }
+
+/* kerapatan dan ukuran huruf */
+th { padding: 9px 20px; font-size: 11px; }
+td { height: auto; padding: 3px 20px; font-size: 14px; }
+.table-input { padding: 5px 8px; font-size: 14px; line-height: 1.2; }
+.date-chip { width: 28px; height: 28px; border-radius: 8px; font-size: 14px; }
+.pasaran-tag { padding: 2px 9px; font-size: 13px; }
+.day-name { color: #4d6358; font-size: 14px; white-space: nowrap; }
+tbody tr.month-row th { padding: 6px 20px; font-size: 12px; }
+.section-description, .intro-copy { font-size: 13px; }
+@media (max-width: 640px) {
+  th { padding: 8px 8px; }
+  td { padding: 2px 8px; font-size: 15px; }
+  .table-input { padding: 6px 6px; font-size: 15px; }
+  .date-chip { width: 28px; height: 28px; font-size: 14px; }
+  .pasaran-tag { padding: 2px 8px; font-size: 13px; }
+  .day-name { font-size: 14px; }
+  tbody tr.month-row th { padding: 6px 12px; font-size: 12px; }
+  .table-wrap thead th:first-child { width: 48px; }
+}
+
+/* header ringkas */
+.topbar { position: sticky; top: 0; z-index: 5; height: 52px; padding: 0 max(14px, calc((100% - 1120px) / 2)); }
+.top-title { margin: 0; color: #fff; font-size: 18px; letter-spacing: -.3px; }
+.top-actions { display: flex; align-items: center; gap: 4px; }
+.top-sep { width: 1px; height: 20px; margin: 0 4px; background: #ffffff40; }
+.nav-icon { display: grid; width: 40px; height: 40px; place-items: center; border: 0; border-radius: 10px; background: transparent; color: #cfe0d6; cursor: pointer; }
+.nav-icon:hover { background: #ffffff1a; }
+.nav-icon.active { background: #ffffff26; color: #fff; }
+.nav-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.shell { margin-top: 12px; }
+.schedule-card { margin-top: 0; }
+.table-wrap thead th { position: static; }
+@media (max-width: 640px) { .topbar { height: 52px; padding: 0 12px; } .shell { width: calc(100% - 16px); } }
+
+/* hari khusus dan status tanggal */
+.day-name.jumat { color: #178a4a; font-weight: 700; }
+.day-name.minggu { color: #d32f2f; font-weight: 700; }
+tbody tr.today td { background: #fde4ec; }
+tbody tr.past td { background: #8c9792; color: #fff; }
+tbody tr.past .day-name, tbody tr.past .pasaran-tag { color: #fff; }
+tbody tr.past .date-chip, tbody tr.past .pasaran-tag { background: #ffffff33; color: #fff; }
+tbody tr.past .table-input { border-color: #ffffff40; background: transparent; color: #fff; }
+tbody tr.past .table-input::placeholder { color: #ffffffa6; }
