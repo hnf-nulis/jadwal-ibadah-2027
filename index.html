@@ -40,13 +40,13 @@
           <div>
             <p class="eyebrow">JADWAL TAHUNAN</p>
             <h2>Jadwalku Khatib Jumat <span class="heading-year">2027</span></h2>
-            <p class="section-description">Catat pasaran dan masjid untuk setiap Jumat.</p>
+            <p class="section-description">Pasaran terisi otomatis. Isi nama masjid untuk setiap Jumat.</p>
           </div>
-          <span class="count-badge" id="jumat-count"></span>
+          <div class="heading-side"><span class="count-badge" id="jumat-count"></span><span class="io-actions"><button class="io-btn" type="button" data-io="export" data-target="jumat">Ekspor</button><button class="io-btn" type="button" data-io="import" data-target="jumat">Impor</button></span></div>
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th scope="col">Tanggal</th><th scope="col">Jumat</th><th scope="col">Pasaran</th><th scope="col">Masjid</th></tr></thead>
+            <thead><tr><th scope="col">Tgl</th><th scope="col">Pasaran</th><th scope="col">Masjid</th></tr></thead>
             <tbody id="jumat-rows"></tbody>
           </table>
         </div>
@@ -59,19 +59,34 @@
             <h2>Jadwalku Ramadhan <span class="heading-year">2027</span></h2>
             <p class="section-description">Isi jadwal Subuh dan Tarawih setiap hari.</p>
           </div>
-          <span class="count-badge" id="ramadhan-count"></span>
+          <div class="heading-side"><span class="count-badge" id="ramadhan-count"></span><span class="io-actions"><button class="io-btn" type="button" data-io="export" data-target="ramadhan">Ekspor</button><button class="io-btn" type="button" data-io="import" data-target="ramadhan">Impor</button></span></div>
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th scope="col">Tanggal dan bulan</th><th scope="col">Hari</th><th scope="col">Subuh</th><th scope="col">Tarawih</th></tr></thead>
+            <thead><tr><th scope="col">Tgl</th><th scope="col">Subuh</th><th scope="col">Tarawih</th></tr></thead>
             <tbody id="ramadhan-rows"></tbody>
           </table>
         </div>
-        <p class="date-note"><span aria-hidden="true">ⓘ</span> Tanggal Ramadhan merupakan perkiraan awal kalender (8 Februari 2027) dan bisa disesuaikan dengan keputusan rukyat setempat.</p>
+        <p class="date-note"><span aria-hidden="true">ⓘ</span> Tanggal Ramadhan merupakan perkiraan awal kalender (8 Februari 2027).</p>
       </section>
       <p class="save-message" id="save-message" aria-live="polite">Perubahan tersimpan otomatis.</p>
       <footer>Jadwalku 2027 <span aria-hidden="true">·</span> Bisa digunakan tanpa koneksi internet</footer>
     </main>
+    <dialog class="io-dialog" id="io-dialog">
+      <form method="dialog" id="io-form">
+        <h3 id="io-title"></h3>
+        <p class="io-help" id="io-help"></p>
+        <textarea id="io-text" rows="10" spellcheck="false" wrap="off"></textarea>
+        <p class="io-status" id="io-status" aria-live="polite"></p>
+        <div class="io-footer">
+          <label class="io-btn io-file" id="io-file-label">Pilih file<input type="file" id="io-file" accept=".txt,.csv,text/plain" hidden></label>
+          <span class="io-spacer"></span>
+          <button class="io-btn" type="button" id="io-copy">Salin</button>
+          <button class="io-btn io-primary" type="button" id="io-apply">Terapkan</button>
+          <button class="io-btn" value="cancel">Tutup</button>
+        </div>
+      </form>
+    </dialog>
     <script src="app.js" defer></script>
   </body>
 </html>

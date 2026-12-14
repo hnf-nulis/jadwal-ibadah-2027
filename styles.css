@@ -48,11 +48,14 @@ thead { background: #f7f9f7; }
 th { padding: 12px 26px; color: #77857e; font-size: 10px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; }
 td { height: 52px; padding: 7px 26px; border-top: 1px solid #edf0ed; font-size: 13px; }
 td:first-child { color: #344c42; font-weight: 600; white-space: nowrap; }
-.day-label { color: #65756d; }
 .table-input { width: 100%; min-width: 105px; padding: 8px 10px; border: 1px solid transparent; border-radius: 6px; outline: none; background: transparent; color: var(--ink); font-size: 12px; }
 .table-input:hover { border-color: #e2e9e3; }
 .table-input:focus { border-color: #89a997; background: #fbfdfb; box-shadow: 0 0 0 3px #dcebe1; }
-input[type="date"].table-input { min-width: 150px; }
+.table-wrap thead th:first-child { width: 72px; }
+.date-chip { display: inline-grid; width: 36px; height: 36px; place-items: center; border-radius: 10px; background: var(--green-pale); color: var(--green); font-family: Manrope, sans-serif; font-size: 14px; font-weight: 800; }
+.pasaran-tag { display: inline-block; padding: 5px 11px; border-radius: 20px; background: #f3efe3; color: #6b5a22; font-size: 12px; font-weight: 700; }
+tbody tr.month-row th { padding: 9px 26px; border-top: 1px solid #dce7df; background: var(--green); color: #fff; font-family: Manrope, sans-serif; font-size: 11px; letter-spacing: 1.2px; }
+tbody tr.month-row + tr td { border-top: 0; }
 .date-note { margin: 0; padding: 13px 26px 17px; color: #78867f; font-size: 11px; }
 .date-note span { padding-right: 4px; color: #658574; }
 .save-message { min-height: 18px; margin: 12px 2px 0; color: #78867f; font-size: 11px; }
@@ -69,7 +72,32 @@ footer span { padding: 0 5px; }
   .card-heading { padding: 21px 17px 17px; }
   h2 { font-size: 16px; }
   .section-description { font-size: 11px; }
-  th { padding: 11px 16px; }
-  td { padding: 6px 16px; }
+  td { padding: 6px 12px; }
+  th { padding-right: 12px; padding-left: 12px; }
+  tbody tr.month-row th { padding: 8px 16px; }
+  .table-wrap thead th:first-child { width: 58px; }
+  .date-chip { width: 32px; height: 32px; font-size: 13px; }
+  .table-input { min-width: 0; padding: 10px 8px; font-size: 14px; }
+  .pasaran-tag { padding: 4px 9px; font-size: 11px; }
   .date-note { padding: 12px 17px 16px; line-height: 1.6; }
 }
+
+.table-input::placeholder { color: #a9b5af; }
+.table-input { border-color: #e9eeea; background: #fbfcfb; }
+
+.heading-side { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.io-actions { display: flex; gap: 6px; }
+.io-btn { padding: 7px 12px; border: 1px solid #d5e0d8; border-radius: 8px; background: #fff; color: var(--green); cursor: pointer; font-size: 12px; font-weight: 600; }
+.io-btn:hover { background: var(--green-pale); }
+.io-primary { border-color: var(--green); background: var(--green); color: #fff; }
+.io-primary:hover { background: var(--green-dark); }
+.io-dialog { width: min(560px, calc(100% - 24px)); padding: 20px; border: 0; border-radius: 14px; color: var(--ink); box-shadow: 0 20px 60px #0004; }
+.io-dialog::backdrop { background: #0a1f1888; }
+.io-dialog h3 { margin: 0 0 6px; font-family: Manrope, sans-serif; font-size: 17px; }
+.io-help { margin: 0 0 12px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+#io-text { width: 100%; padding: 10px; border: 1px solid #d5e0d8; border-radius: 8px; font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace; resize: vertical; }
+.io-status { min-height: 18px; margin: 8px 0; color: var(--green); font-size: 12px; }
+.io-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.io-spacer { flex: 1; }
+.io-file { display: inline-block; }
+@media (max-width: 640px) { .io-btn { padding: 9px 12px; font-size: 13px; } }
